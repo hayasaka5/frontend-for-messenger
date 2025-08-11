@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "sass-embedded": "^1.85.1",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "react-swipeable": "^7.0.2"
+  }
+}

@@ -1,0 +1,232 @@
+@use "../variables.scss" as *;
+@use "../reset.scss" as *;
+
+$mobile-breakpoint: 768px;
+
+.header {
+  border-bottom: 2px solid $black;
+  height: 8vh;
+  display: flex;
+  align-items: center;
+  padding: 0 1vw;
+  color: $black;
+  font-size: clamp(18px, 2vw, 22px);
+  img{
+    rotate: 180deg;
+    margin-right: 1vw;
+    cursor: pointer;
+  }
+}
+
+.error,
+.success {
+  font-weight: 700;
+  width: 100%;
+  max-width: 400px;
+  word-break: break-word;
+  font-size: 0.95rem;
+}
+
+.error {
+  color: $red;
+}
+
+.success {
+  color: green;
+}
+
+.bigText {
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-weight: 600;
+  margin: 2vh 0;
+}
+
+.settings {
+  padding: 0.5vw 1vw;
+  max-width: 600px;
+  width: 100%;
+}
+
+.inputContainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2vh;
+
+  input {
+    flex: 1;
+    min-width: 200px;
+    max-width: 20vw;
+    border: 1px solid $black;
+    padding: 0.6vh 0.8vw;
+    font-size: 1rem;
+    margin-top: 0.5vh;
+  }
+}
+.uploadContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  margin-top: 1vh;
+}
+
+.uploadLabel {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: $black;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  text-align: center;
+  transition: background-color 0.2s ease;
+
+
+}
+
+.uploadInfo {
+  font-size: 0.9rem;
+  color: $black;
+}
+
+.uploadButton {
+  @extend .button;
+  background-color: $blue;
+}
+
+.colorPicker {
+  display: flex;
+  gap: 0.5vw;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.pfpSettings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1vw;
+  align-items: center;
+  font-size: clamp(18px, 2.5vw, 24px);
+}
+
+.active {
+  border: 2px solid $black;
+}
+
+.button {
+  background-color: $green;
+  color: $black;
+  border-radius: 6px;
+  width: 10vw;
+  min-width: 100px;
+  height: 5vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: center;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+
+  .left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .right {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+@mixin userCardStyles($bgColor) {
+  background-color: $bgColor;
+  width: clamp(40px, 5vw, 70px);
+  height: clamp(40px, 5vw, 70px);
+  text-transform: uppercase;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(20px, 3vw, 28px);
+}
+
+@mixin pfpStyles($bgColor) {
+  background-color: $bgColor;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.profileImage{
+  @include userCardStyles(green);
+}
+.blue    { @include userCardStyles($blue); }
+.red     { @include userCardStyles($red); }
+.green   { @include userCardStyles($green); }
+.purple  { @include userCardStyles($purple); }
+.orange  { @include userCardStyles($orange); }
+
+.bluepfp    { @include pfpStyles($blue); }
+.redpfp     { @include pfpStyles($red); }
+.greenpfp   { @include pfpStyles($green); }
+.purplepfp  { @include pfpStyles($purple); }
+.orangepfp  { @include pfpStyles($orange); }
+
+.username {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+@media (max-width: $mobile-breakpoint) {
+  .inputContainer {
+    flex-direction: column;
+    align-items: flex-start;
+
+    input {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  .pfpSettings {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: stretch;
+
+    .left {
+      margin-bottom: 1rem;
+    }
+
+    .right {
+      justify-content: stretch;
+
+      .button {
+        width: 100% ;
+      }
+    }
+  }
+  .colorPicker {
+margin-left: 0;  }
+  .settings {
+    padding: 4vw;
+  }
+}

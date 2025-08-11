@@ -1,0 +1,128 @@
+@use "../variables.scss" as *;
+@use '../reset.scss' as *;
+.signup{
+    display: flex;
+    font-family: $default-font;
+    .left{
+        width: 60%;
+        background-color: $green;
+        height: 100vh;
+        padding:1%;
+        color: $white;
+        .logo{
+            font-size: 1.5rem;
+            padding: 0 0 37vh 0;
+        }  
+        h1{
+            font-size: 2.5rem;
+            font-weight: 400;
+        }
+        .circle{
+            background-color: $beige;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            margin: 0.5rem 0 0 35rem;
+        }
+        .bigTextLeft{
+            font-size: 3rem;
+        }
+    }
+    .right{
+        background-color: $white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40%;
+        height: 100vh;
+        gap: 0.7em;
+        font-size: 1.2rem;
+        flex-direction: column;
+        color: $black;
+        form{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 0.7em;
+        }
+        input{
+            border-radius: 0.2rem;
+            width: 25rem;
+            padding:0.4rem 0.2rem;
+            border: 1px solid $black;
+        }
+        .button{
+            width: 25rem;
+            background-color: $green;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 0.2rem;
+            cursor: pointer;
+            color:$white;
+        }
+        .redirect{
+            justify-content: space-between;
+            display: flex;
+            width: 25rem;
+        }
+       .error{
+        display: flex;
+        width: 25rem;
+        justify-content: start;
+        color: $red;
+       }
+    }
+    .bigText{
+        font-size: 3rem;
+    }
+}
+@media only screen and (max-width:1024px){
+        .signup{
+            flex-direction: column;
+            .left{
+                width: 100vw;
+                height: 5vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                h1{
+                    display: none;
+                }
+                .circle{
+                    display: none;
+                }
+                .bigTextLeft{
+                    display: none;
+                }
+                .logo{
+                    padding: 0;
+                }
+            };
+            .right{
+                width: 100vw;
+                height: 95vh;
+            }
+        }
+       
+}
+@media only screen and (max-width:768px){
+    .signup{
+        .right{
+            input{
+                width: 20rem;
+            }
+            .button{
+                width: 20rem;
+            }
+            .redirect{
+                width: 20rem;
+            }
+            .error{
+                width: 20rem;
+            }
+        }
+    }
+}
